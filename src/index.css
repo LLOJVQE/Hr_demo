@@ -1,0 +1,87 @@
+/* Tailwind v4 基础引入 + 扫描范围 */
+@import "tailwindcss";
+@source "../index.html";
+@source "./**/*.{js,jsx,ts,tsx}";
+
+/* 全局基调：细腻底色 + 字色 */
+html, body, #root { height: 100%; }
+body { color: #0f172a; }
+
+/* 背景：柔和高质感渐变 + 叠加噪点 */
+.app-gradient-bg {
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, rgba(99,102,241,0.10), transparent 60%),
+    radial-gradient(800px 400px at 90% 0%, rgba(168,85,247,0.10), transparent 60%),
+    linear-gradient(180deg, #f8fafc 0%, #ffffff 55%, #f6f7fb 100%);
+}
+
+/* 玻璃拟态容器（侧栏/浮层可用） */
+.glass {
+  @apply bg-white/70 backdrop-blur-xl border border-white/40;
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.06); /* slate-950/6% */
+}
+
+/* 高级卡片：立体阴影 + 轻浮起 */
+.card {
+  @apply rounded-2xl border border-slate-200/60 bg-white p-4 transition
+         shadow-[0_4px_16px_rgba(2,6,23,0.05),0_1px_0_rgba(2,6,23,0.02)];
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 28px rgba(2, 6, 23, 0.08),
+    0 2px 0 rgba(2, 6, 23, 0.03);
+}
+
+/* 统计卡片：内发光+渐变边框错觉 */
+.stat {
+  @apply rounded-2xl p-4 bg-white border border-slate-200/60;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.6),
+    0 10px 24px rgba(2,6,23,0.06);
+}
+
+/* 胶囊标签：轻浮起 + 发光 */
+.pill {
+  @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs
+         bg-slate-100 border border-slate-200/70 text-slate-700 transition;
+}
+.pill:hover { transform: translateY(-1px); box-shadow: 0 6px 12px rgba(2,6,23,0.08); }
+
+/* 主按钮：渐变 + 发光 + 聚焦环 */
+.btn {
+  @apply px-3 py-2 rounded-xl text-sm font-medium border transition
+         active:scale-95 focus-visible:outline-none
+         focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500;
+}
+.btn-primary {
+  @apply text-white border-transparent;
+  background-image: linear-gradient(135deg, #4f46e5 0%, #8b5cf6 50%, #06b6d4 100%);
+  box-shadow: 0 8px 20px rgba(79,70,229,0.25);
+}
+.btn-primary:hover {
+  box-shadow: 0 14px 28px rgba(79,70,229,0.35);
+  filter: saturate(1.08);
+}
+.btn-emerald {
+  @apply text-white border-transparent;
+  background-image: linear-gradient(135deg, #10b981 0%, #22c55e 60%, #06b6d4 100%);
+  box-shadow: 0 8px 20px rgba(16,185,129,0.25);
+}
+.btn-ghost {
+  @apply bg-white text-slate-700 border-slate-200 hover:bg-slate-50;
+}
+
+/* 侧栏条目（选中态高亮） */
+.sidebar-item { @apply w-full text-left px-3 py-2 rounded-xl mb-1 border transition; }
+.sidebar-item--active { @apply text-white border-transparent; background: linear-gradient(135deg,#4f46e5 0%, #8b5cf6 100%); }
+.sidebar-item--normal { @apply bg-white hover:bg-slate-50 border-slate-200; }
+
+/* 让根节点占满视口；有些环境下很关键 */
+html, body, #root { height: 100%; }
+
+/* 有的浏览器禁用了预设 margin，保险起见强制去掉 */
+body { margin: 0; }
+
+/* 背景容器至少铺满动态视口高度（避免出现露白） */
+.app-gradient-bg { min-height: 100dvh; }
